@@ -66,13 +66,13 @@ The upper retaining lip extends inward over an unsupported gap. Slower printing 
 - If the lip still prints poorly, try a 0.16 mm layer height.
 - Keep the Arachne wall generator.
 
-Check the speed and extrusion paths in the sliced preview. Test one change at a time on the short segment before printing a full ring. If slower printing is insufficient, consider chamfering the underside of the upper lip and check that the cardboard still fits.
+Check the speed and extrusion paths in the sliced preview. Test one change at a time on the short segment before printing a full ring. Keep the square-corner profile. An earlier prototype used 0.15 mm internal chamfers, but the outer chamfer did not print and the inner chamfer produced a single filament line at 0.2 mm layer height. Both chamfers were removed.
 
 The original two rings work, so these suggestions have not been tested and the model geometry remains unchanged.
 
 ## Verification and provenance
 
-OpenSCAD 2021.01 exported both modes as closed STL meshes. The saved G-code contains 20 layers at 0.2 mm. The original saved SCAD used a 0.8 mm top lip and defaulted to the test segment. The successful print's outer and inner top perimeter positions imply a 1.5 mm top lip; this repository uses that inferred depth and defaults to the full ring. The exact SCAD parameter set used for the successful print was not saved with the G-code.
+OpenSCAD 2021.01 exported both modes as closed STL meshes. The saved G-code contains 20 layers at 0.2 mm. The original saved SCAD used a 0.8 mm top lip and defaulted to the test segment. During prototype testing, the 1.5 mm top lip was retained when the chamfers were removed. The successful print's outer and inner top perimeter positions corroborate that depth; this repository uses it and defaults to the full ring. The exact SCAD parameter set used for the successful print was not saved with the G-code.
 
 The model does not include printer-specific G-code. Generate your own from the STL using your printer and filament profiles.
 
