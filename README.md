@@ -97,4 +97,8 @@ Both native projects reopened and sliced in Creality Print 8.0.0.7738 with the e
 
 ## License
 
-[Apache License 2.0](LICENSE).
+The original project files are available under the [Apache License 2.0](LICENSE).
+
+The [OpenSCAD bumper design](insignia_spool_bumper.scad) and its geometry in the STL and 3MF files are also available under the [CERN Open Hardware Licence Version 2 – Permissive](LICENSE-CERN-OHL-P-2.0). Under that license, you may make and distribute physical bumpers. Give recipients access to the notices that apply to the parts you distribute.
+
+Creality-supplied presets embedded in the native 3MF projects are third-party material and retain any applicable terms.

@@ -1,6 +1,6 @@
 // Insignia cardboard spool edge bumper for Creality CFS.
 // All dimensions are in millimeters. Check physical fit before using in the CFS.
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: Apache-2.0 OR CERN-OHL-P-2.0
 
 /* [Spool measurements] */
 spool_diameter = 200.025;
