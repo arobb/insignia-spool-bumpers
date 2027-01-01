@@ -12,3 +12,6 @@ for format in stl 3mf; do
     openscad --hardwarnings --export-format "$export_format" -o "print/spool-bumper.$format" insignia_spool_bumper.scad
     openscad --hardwarnings --export-format "$export_format" -D 'full_ring=false' -o "print/test-segment.$format" insignia_spool_bumper.scad
 done
+python3 scripts/stamp-model-version.py \
+    print/spool-bumper.stl print/test-segment.stl \
+    print/spool-bumper.3mf print/test-segment.3mf

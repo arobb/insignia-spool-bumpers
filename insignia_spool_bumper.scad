@@ -25,6 +25,7 @@ full_ring = true;
 test_angle = 12;
 
 /* [Hidden] */
+model_version = "1.0.0";
 rim_r = spool_diameter / 2 + radial_clearance;
 outer_r = rim_r + tread_thickness;
 slot = cardboard_thickness + slot_clearance;
@@ -36,7 +37,7 @@ assert(slot > 0 && rim_r > max(bottom_lip_depth, top_lip_depth));
 assert(tread_thickness > 0 && lip_thickness > 0);
 assert(test_angle > 0 && test_angle < 180);
 
-echo(slot_width_mm = slot, bumper_od_mm = 2 * outer_r,
+echo(model_version = model_version, slot_width_mm = slot, bumper_od_mm = 2 * outer_r,
      bumper_axial_width_mm = height);
 
 // Cross-section coordinates are [radius, height].

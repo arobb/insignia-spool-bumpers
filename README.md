@@ -26,19 +26,16 @@ The two rings add about 0.8 to 1.0 mm to the spool width, depending on how the c
 
 ## Print in Creality Print
 
-Download the test segment first and use the full ring when the test fits.
+Download the test segment first to check how the cardboard seats in the slot. Print one full ring per flange after the test fits.
 
-| Model | Download | Purpose |
+| Model | Creality K2 project | Geometry-only downloads |
 |---|---|---|
-| Test segment | [STL](print/test-segment.stl?raw=true) · [3MF](print/test-segment.3mf?raw=true) | Check the cardboard fit before printing a ring. |
-| Full ring | [STL](print/spool-bumper.stl?raw=true) · [3MF](print/spool-bumper.3mf?raw=true) | Print one per spool flange, two per spool. |
+| Test segment | [Creality Print 3MF](print/test-segment-creality-k2.3mf?raw=true) | [STL](print/test-segment.stl?raw=true) · [3MF](print/test-segment.3mf?raw=true) |
+| Full ring | [Creality Print 3MF](print/spool-bumper-creality-k2.3mf?raw=true) | [STL](print/spool-bumper.stl?raw=true) · [3MF](print/spool-bumper.3mf?raw=true) |
 
-1. Select your printer, nozzle and PLA profile in Creality Print.
-2. Import the STL, or open the 3MF as a model. Both formats contain the same geometry and are oriented with the longer lip on the build plate. The STL uses millimeters; the 3MF declares millimeter units.
-3. Keep the model at 100% scale. Center one full ring on the build plate per print. The K2 build plate cannot fit two full rings side by side.
-4. Apply the settings in [Slicer settings](#slicer-settings), slice and check the preview before printing.
+In Creality Print, use **File → Open Project** for the K2 projects. Each contains one centered model at 100% scale, with the longer lip on the build plate. Confirm the printer, nozzle, build plate and filament match your setup, then slice and check the preview.
 
-The 3MF files contain geometry only, not Creality Print process, printer or filament presets. If Creality Print does not open a 3MF, import the STL instead. No OpenSCAD installation is needed to use these exports.
+For a different printer or slicer, import the geometry-only STL or 3MF as a model. Both use millimeters and have the longer lip down. Keep the model at 100% scale and center one ring per plate. Select your printer, nozzle and PLA profile before applying the [slicer settings](#slicer-settings). If the slicer cannot open a 3MF, use the STL. All downloads work without OpenSCAD.
 
 ## Customize the model in OpenSCAD
 
@@ -54,7 +51,17 @@ openscad -D 'full_ring=false' -o test-segment.stl insignia_spool_bumper.scad
 openscad -o spool-bumper.stl insignia_spool_bumper.scad
 ```
 
-The full ring needs a build plate large enough for its outside diameter and any brim. Run `sh scripts/export.sh` to regenerate all four repository exports using OpenSCAD.
+The full ring needs a build plate large enough for its outside diameter and any brim. Run `sh scripts/export.sh` with OpenSCAD and Python 3.8 or later to regenerate all four geometry exports.
+
+## Model version
+
+Version 1.0.0 identifies the geometry and defaults documented here. OpenSCAD reports `model_version` in the console. The repository exports carry the same version in the binary STL header or the 3MF document title.
+
+When updating the geometry or its defaults, change `model_version` in the SCAD source and regenerate the geometry exports. After saving the matching K2 projects in Creality Print, run:
+
+```sh
+python3 scripts/stamp-model-version.py print/*-creality-k2.3mf
+```
 
 ## Slicer settings
 
@@ -70,27 +77,23 @@ The successful reprint used the following settings, recovered from the saved Cre
 | Brim | Outer only, 5 mm, 0.1 mm gap |
 | Supports | Disabled |
 | Nozzle / bed temperature | 220°C / 50°C |
+| Part cooling fan for overhangs | 100% |
 
 Check the sliced preview for a continuous tread and both retaining lips. Let the build plate cool to room temperature before removing the ring. Remove any brim, check for sharp edges or loose material, and make sure the ring stays attached and rolls freely. Check that the lid closes and the filament feeds and retracts without binding.
 
-### Suggested improvements (untested)
+### K2 project settings
 
-The upper retaining lip extends inward over an unsupported gap. Slower printing may improve its quality.
+The projects use the Creality K2 0.4 mm nozzle, Generic PLA, Textured PEI Plate and a process based on the 0.20 mm Standard preset. They apply the settings above where available. Creality Print 8.0.0.7738 uses its Inner/Outer wall sequence for these projects. That version does not expose an Unsupported wall last setting.
 
-- Reduce overhang wall speed to no more than 20–25 mm/s for the upper lip. Keep any slower existing settings.
-- Keep the part cooling fan at 100% for overhangs, as in the original print.
-- If the lip still prints poorly, try a 0.16 mm layer height.
-- Keep the Arachne wall generator.
+The upper lip extends over an unsupported gap. The projects cap overhang wall speeds at 25 mm/s and retain the preset's 10 mm/s setting for the 75% overhang range. The slower upper-lip settings have only been checked in the slicer.
 
-Check the speed and extrusion paths in the sliced preview. Test one change at a time on the short segment before printing a full ring. Keep the square-corner profile. An earlier prototype used 0.15 mm internal chamfers, but the outer chamfer did not print and the inner chamfer produced a single filament line at 0.2 mm layer height. Both chamfers were removed.
-
-The original two rings work, so these suggestions have not been tested and the model geometry remains unchanged.
+If the lip prints poorly, try a 0.16 mm layer height on the test segment and keep Arachne. Check the speed and extrusion paths in the sliced preview and test one change at a time. Keep the square-corner profile. An earlier prototype used 0.15 mm internal chamfers, but the outer chamfer did not print and the inner chamfer produced a single filament line at 0.2 mm layer height. Both chamfers were removed.
 
 ## Verification and provenance
 
-OpenSCAD 2021.01 exported both modes as closed STL and 3MF meshes. The published exports were checked for closed edges and matching dimensions; they have not been opened in Creality Print in this environment. The saved G-code contains 20 layers at 0.2 mm. The original saved SCAD used a 0.8 mm top lip and defaulted to the test segment. During prototype testing, the 1.5 mm top lip was retained when the chamfers were removed. The successful print's outer and inner top perimeter positions corroborate that depth; this repository uses it and defaults to the full ring. The exact SCAD parameter set used for the successful print was not saved with the G-code.
+OpenSCAD 2021.01 exported both modes as closed STL and 3MF meshes with matching dimensions. The original saved SCAD used a 0.8 mm top lip and defaulted to the test segment. The 1.5 mm top lip was retained when the prototype chamfers were removed. The successful print's outer and inner top perimeter positions corroborate that depth. This repository uses it and defaults to the full ring. The successful print's saved G-code contains 20 layers at 0.2 mm. The exact SCAD parameter set used for that print was not saved with the G-code.
 
-The repository does not include printer-specific G-code. Generate your own from the exported models using your printer and filament profiles.
+Both native projects reopened and sliced in Creality Print 8.0.0.7738 with the embedded profiles. Each produced 19 layers at 0.20 mm with continuous tread and retaining-lip paths and an outer brim within the build area. The upper-lip overhang paths ran at 25 mm/s on the ring and 20 mm/s on the segment. The archives were checked for private metadata and saved without embedded toolpaths. These checks used the slicer only.
 
 ## License
 
