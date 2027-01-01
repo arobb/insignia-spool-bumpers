@@ -1,3 +1,7 @@
 *.stl
 *.gcode
 *.3mf
+!print/spool-bumper.stl
+!print/spool-bumper.3mf
+!print/test-segment.stl
+!print/test-segment.3mf
