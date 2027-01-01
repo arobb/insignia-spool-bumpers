@@ -2,7 +2,7 @@
 
 This parametric OpenSCAD model covers the cardboard edges of a nominal 200 mm Insignia PLA filament spool with plastic rolling surfaces. The rings reduce contact between the cardboard and the rollers in the Creality CFS (Creality Filament System). Print one ring for each spool flange.
 
-The first prototype was printed on a Creality K2 in PLA. The first attempt stopped extruding because the filament tangled; the reprint succeeded. Long-term CFS use and fit across different spools have not been confirmed.
+Two PLA rings printed on a Creality K2 work on an Insignia spool in the CFS. The rings have some defects on the retaining lip, but the defects have not prevented use. Long-term CFS use and fit across different spools have not been confirmed.
 
 ## Dimensions
 
@@ -56,6 +56,19 @@ The successful reprint used the following settings, recovered from the saved Cre
 | Nozzle / bed temperature | 220°C / 50°C |
 
 Check the sliced preview for a continuous tread and both retaining lips. Let the build plate cool to room temperature before removing the ring. Remove any brim, check for sharp edges or loose material, and make sure the ring stays attached and rolls freely. Check that the lid closes and the filament feeds and retracts without binding.
+
+### Suggested improvements (untested)
+
+The upper retaining lip extends inward over an unsupported gap. Slower printing may improve its quality.
+
+- Reduce overhang wall speed to no more than 20–25 mm/s for the upper lip. Keep any slower existing settings.
+- Keep the part cooling fan at 100% for overhangs, as in the original print.
+- If the lip still prints poorly, try a 0.16 mm layer height.
+- Keep the Arachne wall generator.
+
+Check the speed and extrusion paths in the sliced preview. Test one change at a time on the short segment before printing a full ring. If slower printing is insufficient, consider chamfering the underside of the upper lip and check that the cardboard still fits.
+
+The original two rings work, so these suggestions have not been tested and the model geometry remains unchanged.
 
 ## Verification and provenance
 
